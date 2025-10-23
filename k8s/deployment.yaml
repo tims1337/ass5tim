@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: research-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: research-app
+  template:
+    metadata:
+      labels:
+        app: research-app
+    spec:
+      containers:
+        - name: research-app
+          # Для Minikube можно использовать локальный образ: research-app:local
+          image: your_dockerhub_user/research-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          command: ["python", "-m", "app.main"]
