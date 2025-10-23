@@ -15,7 +15,9 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        checkout scm
+        // Прямое подключение к GitHub без checkout scm
+        git branch: 'main', url: 'https://github.com/tims1337/ass5tim.git'
+        sh 'git --version || true'
         sh 'python3 --version || true'
         sh 'docker --version || true'
       }
